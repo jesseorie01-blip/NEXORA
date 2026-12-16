@@ -1,0 +1,15 @@
+{
+  "name": "nexora-production",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "npx serve .",
+    "build": "node scripts/build-check.js",
+    "test": "node --test tests/*.test.js",
+    "check": "node scripts/build-check.js"
+  },
+  "dependencies": {
+    "@supabase/supabase-js": "^2.49.0",
+    "stripe": "^17.7.0"
+  }
+}

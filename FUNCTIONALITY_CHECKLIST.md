@@ -28,13 +28,19 @@ Statuses: Pending | Implemented | Tested | Awaiting External Integration | Faile
 - [Implemented] Rebuilt universal dashboard
 
 ## External integrations
-- [Awaiting External Integration] Supabase authentication and PostgreSQL
-- [Awaiting External Integration] Stripe or Paystack payments
-- [Awaiting External Integration] YouTube Data API and official embeds
-- [Awaiting External Integration] Google Maps or Mapbox
-- [Awaiting External Integration] Lending partner API
-- [Awaiting External Integration] AI provider API
-- [Awaiting External Integration] Healthcare scheduling provider
+- [Awaiting External Integration] Real login and Supabase email verification
+- [Awaiting External Integration] Server-side role-based access control
+- [Awaiting External Integration] Production wallet ledger and verified deposits
+- [Awaiting External Integration] Stripe/Paystack checkout and signed webhooks
+- [Awaiting External Integration] Licensed loan partner applications
+- [Awaiting External Integration] Clinically reviewed healthcare provider workflows
+- [Awaiting External Integration] Real AI API with server-side key storage
+- [Awaiting External Integration] YouTube Data API and approved platform integrations
+- [Awaiting External Integration] Google Maps Places API
+- [Implemented] Production database migration with RLS policies
+- [Implemented] Stripe checkout and webhook server handlers
+- [Implemented] CI workflow and build/test scripts
+- [Implemented] Environment secret template
 
 ## Production safety
 - [Implemented] Clear prototype/payment disclaimers
