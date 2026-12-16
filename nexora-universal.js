@@ -46,6 +46,8 @@ document.addEventListener('click',e=>{
  if(e.target.closest('#discoverSearchBtn'))searchDiscoverPlaces();
  if(e.target.closest('#discoverLocationBtn'))useDiscoverLocation();
  const shortcut=e.target.closest('[data-discover-category]');
- if(shortcut){if($('#discoverCategory'))$('#discoverCategory').value=shortcut.dataset.discoverCategory;if($('#discoverSearch'))$('#discoverSearch').value=shortcut.dataset.discoverTerm;searchDiscoverPlaces()}
+ if(shortcut){if($('#discoverCategory'))$('#discoverCategory').value=shortcut.dataset.discoverCategory;if($('#discoverSearch'))$('#discoverSearch').value=shortcut.dataset.discoverTerm;searchDiscoverPlaces();}
 });
 document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target?.id==='discoverSearch')searchDiscoverPlaces()});
+window.searchDiscoverPlaces=searchDiscoverPlaces;
+window.useDiscoverLocation=useDiscoverLocation;
