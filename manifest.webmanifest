@@ -1,0 +1,20 @@
+{
+  "name": "NEXORA — Everything You Need",
+  "short_name": "NEXORA",
+  "description": "A global digital super app for entertainment, healthcare guidance, discovery, earning, finance and community services.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#10172A",
+  "theme_color": "#2864FF",
+  "categories": ["entertainment", "finance", "health", "lifestyle", "productivity"],
+  "icons": [
+    { "src": "nexora-icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }
+  ],
+  "shortcuts": [
+    { "name": "Video Hub", "short_name": "Videos", "url": "./?page=video", "icons": [{ "src": "nexora-icon.svg", "sizes": "any" }] },
+    { "name": "Discover", "short_name": "Discover", "url": "./?page=discover", "icons": [{ "src": "nexora-icon.svg", "sizes": "any" }] },
+    { "name": "Digital Wallet", "short_name": "Wallet", "url": "./?page=wallet", "icons": [{ "src": "nexora-icon.svg", "sizes": "any" }] }
+  ]
+}
