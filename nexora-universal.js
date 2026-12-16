@@ -43,11 +43,10 @@ function router(){const app=$('#app');if(!NX.session){app.innerHTML=loginPage();
 router();
 document.addEventListener('click',e=>{const shortcut=e.target.closest('[data-search-platform]');if(shortcut){const platform=shortcut.dataset.searchPlatform,term=shortcut.dataset.searchTerm;if($('#videoPlatform'))$('#videoPlatform').value=platform;if($('#videoSearch'))$('#videoSearch').value=term;searchMedia(term,platform)}});
 document.addEventListener('click',e=>{
- if(e.target.closest('#discoverSearchBtn'))searchDiscoverPlaces();
- if(e.target.closest('#discoverLocationBtn'))useDiscoverLocation();
+ const runSearch=()=>{const q=$('#discoverSearch')?.value.trim(),category=$('#discoverCategory')?.value||'restaurant';const fallback={restaurant:'famous fine dining restaurants',hospital:'major hospitals',healthcare:'healthcare clinics',pharmacy:'pharmacies'}[category];window.open(`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(q||fallback)}`,'_blank','noopener,noreferrer')};
+ if(e.target.closest('#discoverSearchBtn'))runSearch();
+ if(e.target.closest('#discoverLocationBtn')){if(!navigator.geolocation){toast('Location is not supported');return}navigator.geolocation.getCurrentPosition(pos=>{const category=$('#discoverCategory')?.value||'restaurant',q=$('#discoverSearch')?.value.trim();const fallback={restaurant:'fine dining restaurants',hospital:'major hospitals',healthcare:'healthcare clinics',pharmacy:'pharmacies'}[category];window.open(`https://www.google.com/maps/search/${encodeURIComponent(q||fallback)}/@${pos.coords.latitude},${pos.coords.longitude},13z`,'_blank','noopener,noreferrer')},()=>toast('Location permission was denied'))}
  const shortcut=e.target.closest('[data-discover-category]');
- if(shortcut){if($('#discoverCategory'))$('#discoverCategory').value=shortcut.dataset.discoverCategory;if($('#discoverSearch'))$('#discoverSearch').value=shortcut.dataset.discoverTerm;searchDiscoverPlaces();}
+ if(shortcut){if($('#discoverCategory'))$('#discoverCategory').value=shortcut.dataset.discoverCategory;if($('#discoverSearch'))$('#discoverSearch').value=shortcut.dataset.discoverTerm;runSearch();}
 });
-document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target?.id==='discoverSearch')searchDiscoverPlaces()});
-window.searchDiscoverPlaces=searchDiscoverPlaces;
-window.useDiscoverLocation=useDiscoverLocation;
+document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target?.id==='discoverSearch'){const q=$('#discoverSearch')?.value.trim(),category=$('#discoverCategory')?.value||'restaurant',fallback={restaurant:'fine dining restaurants',hospital:'major hospitals',healthcare:'healthcare clinics',pharmacy:'pharmacies'}[category];window.open(`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(q||fallback)}`,'_blank','noopener,noreferrer')}});
