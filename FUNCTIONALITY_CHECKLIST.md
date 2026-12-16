@@ -25,6 +25,7 @@ Statuses: Pending | Implemented | Tested | Awaiting External Integration | Faile
 - [Implemented] Admin dashboard
 - [Implemented] Notifications and support
 - [Implemented] Profile and theme controls
+- [Implemented] Rebuilt universal dashboard
 
 ## External integrations
 - [Awaiting External Integration] Supabase authentication and PostgreSQL
